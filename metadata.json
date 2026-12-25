@@ -1,0 +1,6 @@
+{
+  "name": "RED LINE | نظام إدارة المتجر",
+  "description": "نظام إداري ومحاسبي متكامل لمتجر Red Line لإكسسوارات السيارات ومنتجات العناية والتنظيف، مع نقطة بيع POS، إدارة المخزون، سعر صرف الدولار، المشتريات والموردين، التقارير المالية، والتعرف على المنتجات بالذكاء الاصطناعي.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

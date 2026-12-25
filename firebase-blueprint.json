@@ -1,0 +1,434 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Staff user account profile and RBAC role assignment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "sales", "inventory"] },
+        "active": { "type": "boolean" },
+        "permissions": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Automotive accessories and car care inventory item.",
+      "type": "object",
+      "properties": {
+        "nameAr": { "type": "string", "maxLength": 200 },
+        "nameEn": { "type": "string", "maxLength": 200 },
+        "sku": { "type": "string", "maxLength": 80 },
+        "barcode": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "maxLength": 100 },
+        "subCategory": { "type": "string", "maxLength": 100 },
+        "brand": { "type": "string", "maxLength": 100 },
+        "manufacturer": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "unit": { "type": "string", "maxLength": 40 },
+        "pcsPerCarton": { "type": "number" },
+        "purchasePrice": { "type": "number" },
+        "purchaseCurrency": { "type": "string", "enum": ["IQD", "USD"] },
+        "exchangeRateUsed": { "type": "number" },
+        "unitCostIQD": { "type": "number" },
+        "retailPriceIQD": { "type": "number" },
+        "wholesalePriceIQD": { "type": "number" },
+        "tieredPrices": { "type": "array" },
+        "minStock": { "type": "number" },
+        "currentQty": { "type": "number" },
+        "reservedQty": { "type": "number" },
+        "totalPurchased": { "type": "number" },
+        "totalSold": { "type": "number" },
+        "totalReturned": { "type": "number" },
+        "supplierId": { "type": "string", "maxLength": 128 },
+        "supplierName": { "type": "string", "maxLength": 160 },
+        "storageLocation": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "archived": { "type": "boolean" },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nameAr", "sku", "category", "unit", "unitCostIQD", "retailPriceIQD", "wholesalePriceIQD", "minStock", "currentQty", "archived", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "ProductPriceHistory": {
+      "title": "ProductPriceHistory",
+      "description": "Immutable history of product cost/retail/wholesale price changes.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 200 },
+        "oldCostIQD": { "type": "number" },
+        "newCostIQD": { "type": "number" },
+        "oldRetailIQD": { "type": "number" },
+        "newRetailIQD": { "type": "number" },
+        "oldWholesaleIQD": { "type": "number" },
+        "newWholesaleIQD": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 300 },
+        "changedByUid": { "type": "string", "maxLength": 128 },
+        "changedByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "oldCostIQD", "newCostIQD", "oldRetailIQD", "newRetailIQD", "oldWholesaleIQD", "newWholesaleIQD", "changedByUid", "changedByName", "createdAt"]
+    },
+    "ExchangeRate": {
+      "title": "ExchangeRate",
+      "description": "Historical record of USD to IQD exchange rate updates.",
+      "type": "object",
+      "properties": {
+        "rate": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 400 },
+        "setByUid": { "type": "string", "maxLength": 128 },
+        "setByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["rate", "setByUid", "setByName", "createdAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Supplier master record and running payable balance.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 50 },
+        "address": { "type": "string", "maxLength": 300 },
+        "totalPurchasesIQD": { "type": "number" },
+        "totalPaidIQD": { "type": "number" },
+        "balanceIQD": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 800 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "totalPurchasesIQD", "totalPaidIQD", "balanceIQD", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "SupplierPayment": {
+      "title": "SupplierPayment",
+      "description": "Payment issued to a supplier against payable balance.",
+      "type": "object",
+      "properties": {
+        "supplierId": { "type": "string", "maxLength": 128 },
+        "supplierName": { "type": "string", "maxLength": 160 },
+        "amountIQD": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cash", "transfer", "card"] },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["supplierId", "supplierName", "amountIQD", "paymentMethod", "createdByUid", "createdByName", "createdAt"]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "Purchase invoice with frozen exchange rate and landed cost allocation.",
+      "type": "object",
+      "properties": {
+        "invoiceNumber": { "type": "string", "maxLength": 60 },
+        "supplierId": { "type": "string", "maxLength": 128 },
+        "supplierName": { "type": "string", "maxLength": 160 },
+        "currency": { "type": "string", "enum": ["IQD", "USD"] },
+        "exchangeRateUsed": { "type": "number" },
+        "subtotalForeign": { "type": "number" },
+        "subtotalIQD": { "type": "number" },
+        "discountIQD": { "type": "number" },
+        "shippingIQD": { "type": "number" },
+        "customsIQD": { "type": "number" },
+        "otherFeesIQD": { "type": "number" },
+        "totalIQD": { "type": "number" },
+        "paidIQD": { "type": "number" },
+        "remainingIQD": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cash", "transfer", "credit"] },
+        "items": { "type": "array" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["invoiceNumber", "supplierId", "supplierName", "currency", "exchangeRateUsed", "subtotalIQD", "totalIQD", "paidIQD", "remainingIQD", "paymentMethod", "items", "createdByUid", "createdByName", "createdAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer profile and running receivable balance.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 50 },
+        "address": { "type": "string", "maxLength": 300 },
+        "customerType": { "type": "string", "enum": ["retail", "wholesale"] },
+        "totalPurchasesIQD": { "type": "number" },
+        "totalPaidIQD": { "type": "number" },
+        "balanceIQD": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 800 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "customerType", "totalPurchasesIQD", "totalPaidIQD", "balanceIQD", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "CustomerPayment": {
+      "title": "CustomerPayment",
+      "description": "Partial or full debt repayment collected from a customer.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 160 },
+        "amountIQD": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cash", "transfer", "card"] },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "customerName", "amountIQD", "paymentMethod", "createdByUid", "createdByName", "createdAt"]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "POS sale invoice with immutable COGS snapshot at sale time.",
+      "type": "object",
+      "properties": {
+        "invoiceNumber": { "type": "string", "maxLength": 60 },
+        "saleType": { "type": "string", "enum": ["retail", "wholesale"] },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 160 },
+        "paymentMethod": { "type": "string", "enum": ["cash", "card", "transfer", "credit"] },
+        "status": { "type": "string", "enum": ["completed", "partial_return", "returned", "cancelled"] },
+        "items": { "type": "array" },
+        "subtotalIQD": { "type": "number" },
+        "itemDiscountTotalIQD": { "type": "number" },
+        "invoiceDiscountIQD": { "type": "number" },
+        "totalIQD": { "type": "number" },
+        "paidIQD": { "type": "number" },
+        "remainingIQD": { "type": "number" },
+        "totalCOGS": { "type": "number" },
+        "grossProfitIQD": { "type": "number" },
+        "returnedAmountIQD": { "type": "number" },
+        "belowCostApprovedBy": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "saleDate": { "type": "string", "maxLength": 20 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["invoiceNumber", "saleType", "customerName", "paymentMethod", "status", "items", "subtotalIQD", "totalIQD", "paidIQD", "remainingIQD", "totalCOGS", "grossProfitIQD", "saleDate", "createdByUid", "createdByName", "createdAt", "updatedAt"]
+    },
+    "SaleReturn": {
+      "title": "SaleReturn",
+      "description": "Return record linked to an original sale invoice.",
+      "type": "object",
+      "properties": {
+        "returnNumber": { "type": "string", "maxLength": 60 },
+        "saleId": { "type": "string", "maxLength": 128 },
+        "saleInvoiceNumber": { "type": "string", "maxLength": 60 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 160 },
+        "items": { "type": "array" },
+        "refundTotalIQD": { "type": "number" },
+        "cogsReversedIQD": { "type": "number" },
+        "profitReversedIQD": { "type": "number" },
+        "refundMethod": { "type": "string", "enum": ["cash", "credit_balance", "transfer"] },
+        "reason": { "type": "string", "maxLength": 500 },
+        "returnDate": { "type": "string", "maxLength": 20 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["returnNumber", "saleId", "saleInvoiceNumber", "customerName", "items", "refundTotalIQD", "cogsReversedIQD", "profitReversedIQD", "refundMethod", "reason", "returnDate", "createdByUid", "createdByName", "createdAt"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Immutable stock movement ledger entry.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 200 },
+        "type": { "type": "string", "enum": ["purchase_in", "manual_in", "sale_out", "manual_out", "adjustment", "damaged", "return_restock", "return_damaged", "transfer"] },
+        "qtyChange": { "type": "number" },
+        "previousQty": { "type": "number" },
+        "newQty": { "type": "number" },
+        "unitCostIQD": { "type": "number" },
+        "fromLocation": { "type": "string", "maxLength": 120 },
+        "toLocation": { "type": "string", "maxLength": 120 },
+        "referenceType": { "type": "string", "maxLength": 60 },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "reason": { "type": "string", "maxLength": 500 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "type", "qtyChange", "previousQty", "newQty", "unitCostIQD", "reason", "createdByUid", "createdByName", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Daily operating expense.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "maxLength": 80 },
+        "amountIQD": { "type": "number" },
+        "description": { "type": "string", "maxLength": 500 },
+        "paymentMethod": { "type": "string", "enum": ["cash", "card", "transfer"] },
+        "expenseDate": { "type": "string", "maxLength": 20 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "amountIQD", "description", "paymentMethod", "expenseDate", "createdByUid", "createdByName", "createdAt"]
+    },
+    "CashTransaction": {
+      "title": "CashTransaction",
+      "description": "Cash drawer movement ledger entry.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["opening", "cash_sale", "debt_collection", "cash_purchase", "supplier_payment", "expense", "refund", "withdrawal", "deposit"] },
+        "amountIQD": { "type": "number" },
+        "signedAmountIQD": { "type": "number" },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "description": { "type": "string", "maxLength": 400 },
+        "txDate": { "type": "string", "maxLength": 20 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "amountIQD", "signedAmountIQD", "description", "txDate", "createdByUid", "createdByName", "createdAt"]
+    },
+    "DailyClosing": {
+      "title": "DailyClosing",
+      "description": "End-of-day cash drawer reconciliation snapshot.",
+      "type": "object",
+      "properties": {
+        "closingDate": { "type": "string", "maxLength": 20 },
+        "openingBalanceIQD": { "type": "number" },
+        "cashSalesIQD": { "type": "number" },
+        "debtCollectionsIQD": { "type": "number" },
+        "cashPurchasesIQD": { "type": "number" },
+        "expensesIQD": { "type": "number" },
+        "refundsIQD": { "type": "number" },
+        "withdrawalsIQD": { "type": "number" },
+        "expectedBalanceIQD": { "type": "number" },
+        "actualCountedIQD": { "type": "number" },
+        "varianceIQD": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "closedByUid": { "type": "string", "maxLength": 128 },
+        "closedByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["closingDate", "openingBalanceIQD", "expectedBalanceIQD", "actualCountedIQD", "varianceIQD", "closedByUid", "closedByName", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable security and financial audit log entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 120 },
+        "userRole": { "type": "string", "enum": ["admin", "sales", "inventory"] },
+        "action": { "type": "string", "maxLength": 80 },
+        "entityType": { "type": "string", "maxLength": 80 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "oldValue": { "type": "string", "maxLength": 2000 },
+        "newValue": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "userRole", "action", "entityType", "entityId", "summary", "createdAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Global Red Line store configuration.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 50 },
+        "address": { "type": "string", "maxLength": 300 },
+        "baseCurrency": { "type": "string", "enum": ["IQD"] },
+        "secondaryCurrency": { "type": "string", "enum": ["USD"] },
+        "defaultExchangeRate": { "type": "number" },
+        "costingMethod": { "type": "string", "enum": ["moving_weighted_average"] },
+        "defaultMinStock": { "type": "number" },
+        "invoiceHeaderNote": { "type": "string", "maxLength": 300 },
+        "invoiceFooterNote": { "type": "string", "maxLength": 300 },
+        "paperSize": { "type": "string", "enum": ["80mm", "A4"] },
+        "barcodeFormat": { "type": "string", "enum": ["CODE128", "EAN13"] },
+        "seeded": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeName", "baseCurrency", "secondaryCurrency", "defaultExchangeRate", "costingMethod", "defaultMinStock", "paperSize", "barcodeFormat", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Staff accounts and RBAC roles."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "Product" },
+      "description": "Store product catalog and inventory quantities."
+    },
+    "/productPriceHistory/{historyId}": {
+      "schema": { "$ref": "ProductPriceHistory" },
+      "description": "Immutable log of product price adjustments."
+    },
+    "/exchangeRates/{rateId}": {
+      "schema": { "$ref": "ExchangeRate" },
+      "description": "Historical USD/IQD exchange rates."
+    },
+    "/suppliers/{supplierId}": {
+      "schema": { "$ref": "Supplier" },
+      "description": "Suppliers and payable accounts."
+    },
+    "/supplierPayments/{paymentId}": {
+      "schema": { "$ref": "SupplierPayment" },
+      "description": "Supplier payment vouchers."
+    },
+    "/purchases/{purchaseId}": {
+      "schema": { "$ref": "Purchase" },
+      "description": "Purchase invoices."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "Customer" },
+      "description": "Customer accounts and receivables."
+    },
+    "/customerPayments/{paymentId}": {
+      "schema": { "$ref": "CustomerPayment" },
+      "description": "Customer debt repayments."
+    },
+    "/sales/{saleId}": {
+      "schema": { "$ref": "Sale" },
+      "description": "POS sale invoices."
+    },
+    "/returns/{returnId}": {
+      "schema": { "$ref": "SaleReturn" },
+      "description": "Sales return records."
+    },
+    "/stockMovements/{movementId}": {
+      "schema": { "$ref": "StockMovement" },
+      "description": "Immutable stock movement ledger."
+    },
+    "/expenses/{expenseId}": {
+      "schema": { "$ref": "Expense" },
+      "description": "Daily operating expenses."
+    },
+    "/cashTransactions/{txId}": {
+      "schema": { "$ref": "CashTransaction" },
+      "description": "Cash drawer ledger transactions."
+    },
+    "/dailyClosings/{closingId}": {
+      "schema": { "$ref": "DailyClosing" },
+      "description": "End-of-day cash reconciliations."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "AuditLog" },
+      "description": "System audit log."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "StoreSettings" },
+      "description": "Global store settings."
+    }
+  }
+}
